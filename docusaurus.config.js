@@ -44,13 +44,6 @@ const config = {
           editUrl:
             'http://192.168.1.222/noah/noah-ndp-doc/-/blob/main/',
         },
-        blog: {
-          showReadingTime: true,
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'http://192.168.1.222/noah/noah-ndp-doc/-/blob/main/',
-        },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
@@ -76,7 +69,7 @@ const config = {
             position: 'left',
             label: '文档',
           },
-          {to: '/blog', label: '博客', position: 'left'},
+          // {to: '/blog', label: '博客', position: 'left'},
           {
             href: 'http://192.168.1.222/noah/noah-ndp-doc',
             label: 'GitLab',
@@ -104,10 +97,10 @@ const config = {
           {
             title: 'More',
             items: [
-              {
-                label: 'Blog',
-                to: '/blog',
-              },
+              // {
+              //   label: 'Blog',
+              //   to: '/blog',
+              // },
               {
                 label: 'GitLab',
                 href: 'http://192.168.1.222/noah/noah-ndp-doc',
