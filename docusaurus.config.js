@@ -6,8 +6,8 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Noah知识库',
-  tagline: '大数据组件',
+  title: 'Noah大数据平台',
+  tagline: '大数据组件、原理介绍、运维部署、使用说明',
   favicon: 'img/favicon.ico',
 
   // Set the production url of your site here
@@ -78,8 +78,8 @@ const config = {
           },
           {to: '/blog', label: '博客', position: 'left'},
           {
-            href: 'http://localhost:3000/',
-            label: 'GitHub',
+            href: 'http://192.168.1.222/noah/noah-ndp-doc',
+            label: 'GitLab',
             position: 'right',
           },
         ],
@@ -91,26 +91,14 @@ const config = {
             title: 'Docs',
             items: [
               {
-                label: 'Tutorial',
-                to: '/docs/intro',
+                label: '说明',
+                to: '/docs/info',
               },
             ],
           },
           {
             title: 'Community',
             items: [
-              {
-                label: 'Stack Overflow',
-                href: 'http://localhost:3000/',
-              },
-              {
-                label: 'Discord',
-                href: 'http://localhost:3000/',
-              },
-              {
-                label: 'Twitter',
-                href: 'http://localhost:3000/',
-              },
             ],
           },
           {
@@ -121,8 +109,8 @@ const config = {
                 to: '/blog',
               },
               {
-                label: 'GitHub',
-                href: 'http://localhost:3000/',
+                label: 'GitLab',
+                href: 'http://192.168.1.222/noah/noah-ndp-doc',
               },
             ],
           },
