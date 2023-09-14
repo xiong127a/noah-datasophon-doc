@@ -1,6 +1,6 @@
 ---
 id: TimescaleDB
-sidebar_position: 2
+sidebar_position: 90
 title: TimescaleDB
 tags:
   - TimescaleDB
