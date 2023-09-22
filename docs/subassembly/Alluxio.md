@@ -5,16 +5,16 @@ title: Alluxio
 tags:
   - Alluxio
 ---
-# 介绍
+## 介绍
 
-## 简介
+### 简介
 
 1. Alluxio 是世界上第一个面向基于云的数据分析和人工智能的开源的[数据编排技术](https://www.alluxio.io/blog/data-orchestration-the-missing-piece-in-the-data-world/)。 它为数据驱动型应用和存储系统构建了桥梁, 将数据从存储层移动到距离数据驱动型应用更近的位置从而能够更容易被访问。 这还使得应用程序能够通过一个公共接口连接到许多存储系统。 Alluxio内存至上的层次化架构使得数据的访问速度能比现有方案快几个数量级。
 2. 在大数据生态系统中，Alluxio 位于数据驱动框架或应用（如 Apache Spark、Presto、Tensorflow、Apache Hive 或 Apache Flink）和各种持久化存储系统（如 Amazon S3、Google Cloud Storage、OpenStack Swift、HDFS、IBM Cleversafe、EMC ECS、Ceph、NFS 、Minio和 Alibaba OSS）之间。 Alluxio 统一了存储在这些不同存储系统中的数据，为其上层数据驱动型应用提供统一的客户端 API 和全局命名空间
 
 ![](img/Alluxio/1.png)
 
-## 背景
+### 背景
 
 计算存储分离架构下的大数据分析场景可能会面临的问题：
 
@@ -33,7 +33,7 @@ tags:
 
 5、Program size vs data size：在大数据里面，类似的操作重复访问相同的数据，适合使用缓存技术来解决。
 
-## 优势特性
+### 优势特性
 
 通过简化应用程序访问其数据的方式（无论数据是什么格式或位置），Alluxio 能够帮助克服从数据中提取信息所面临的困难。Alluxio 的优势包括：
 
@@ -42,9 +42,9 @@ tags:
 * **简化数据管理** ：Alluxio 提供对多数据源的单点访问。除了连接不同类型的数据源之外，Alluxio 还允许用户同时连接同一存储系统的不同版本，如多个版本的 HDFS，并且无需复杂的系统配置和管理。
 * **应用程序部署简易** ：Alluxio 管理应用程序和文件或对象存储之间的通信，将应用程序的数据访问请求转换为底层存储接口的请求。Alluxio 与 Hadoop 生态系统兼容，现有的数据分析应用程序，如 Spark 和 MapReduce 程序，无需更改任何代码就能在 Alluxio 上运行。
 
-# 核心概念
+## 核心概念
 
-## 核心架构
+### 核心架构
 
 ![](img/Alluxio/2.png)
 
@@ -59,7 +59,7 @@ Alluxio Job Masters和Job Worker可以归为一个单独的功能，称为**Job 
 
 Job service的设计使得所有与Job相关的进程不一定需要与其他Alluxio集群位于同一位置。但是，为了使得RPC和数据传输延迟较低，我们还是建议将job worker与对应的Alluxio worker并置。
 
-## 缓存
+### 缓存
 
 Alluxio在帮助统一跨各种平台用户数据的同时还有助于为用户提升总体I / O吞吐量。 Alluxio是通过把存储分为两个不同的类别来实现这一目标的。
 
@@ -78,13 +78,13 @@ Alluxio中的数据副本独立于UFS中可能已存在的副本。 Alluxio存�
 
 Alluxio还支持让系统存储软件可感知的分层存储，使类似L1/L2 CPU缓存一样的数据存储优化成为可能。
 
-## **统一命名空间**
+### **统一命名空间**
 
 1、Alluxio提供的主要好处之一是为应用程序提供统一命名空间。 通过统一命名空间的抽象，应用程序可以通过统一命名空间和接口来访问多个独立的存储系统。 与其与每个独立的存储系统进行通信，应用程序可以只连接到Alluxio并委托Alluxio来与不同的底层存储通信。
 
 ![](img/Alluxio/4.png)
 
-## 
+### 
 
 2、透明命名机制保证了Alluxio和底层存储系统命名空间身份一致性。
 
@@ -98,22 +98,22 @@ Alluxio能够透明发现底层存储系统中并非通过Alluxio创建的内容
 
 定义Alluxio命名空间和UFS命名空间之间的关联是通过将底层存储系统挂载到Alluxio文件系统命名空间的机制完成的。 在Alluxio中挂载底层存储与在Linux文件系统中挂载一个卷类似。 mount命令将UFS挂载到Alluxio命名空间中文件系统树。
 
-## 生命周期管理
+### 生命周期管理
 
 * **free** :释放数据是指从Alluxio缓存中删除数据，而不是从底层UFS中删除数据。 释放操作后，数据仍然可供用户使用，但对Alluxio释放文件后尝试访问该文件 的客户端来讲性能可能会降低。
 * **load** :加载数据意味着将其从UFS复制到Alluxio缓存中。如果Alluxio使用 基于内存的存储，加载后用户可能会看到I/O性能的提高。
 * **persist** :持久数据是指将Alluxio存储中可能被修改过或未被修改过的数据写回UFS。 通过将数据写回到UFS，可以保证如果Alluxio节点发生故障数据还是可恢复的。
 * **TTL(Time to Live)** :TTL属性设置文件和目录的生存时间，以 在数据超过其生存时间时将它们从Alluxio空间中删除。还可以配置 TTL来删除存储在UFS中的相应数据。
 
-# [**局限性**] 
+## [**局限性**] 
 
 * Alluxio需要JDK 8。 不支持更高版本：Java JDK 8（Oracle或OpenJDK发行版都支持）
 * Alluxio仅支持IPv4网络协议
 
-# 安装运维
+## 安装运维
 
-## **安装**
+### **安装**
 
-## 运维
+### 运维
 
-## 异常处理
+### 异常处理
