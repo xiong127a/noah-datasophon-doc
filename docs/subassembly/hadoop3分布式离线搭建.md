@@ -332,7 +332,7 @@ yarn --daemon start/stop resourcemanager/nodemanager
 
 ##### 整体启动脚本
 
-**vim /home/hadoop/bin/start-hadoopAll.sh**
+**vim  /home/hadoop/bin/start-hadoopAll.sh**
 
 ```shell
 #!/bin/bash
