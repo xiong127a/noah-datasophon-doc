@@ -184,13 +184,8 @@ sn:Test User
 objectclass:person
 ```
 
-## [**局限性**](https://docs.timescale.com/use-timescale/latest/limitations/#limitations)
+## [**局限性**]
 
-要求：介绍组件自身的一些局限性
-
-### 写时复制
-
-### ...
 
 ## 安装运维
 
