@@ -1,4 +1,4 @@
-﻿---
+---
 id: info
 sidebar_position: 1
 title: 说明
@@ -89,3 +89,9 @@ select * from hive.default.hudi_mor_tbl_ro;
 metastore: thrift://hadoop1:9083
 
 **JDBC链接** ：jdbc:hive2://192.168.1.54:10000   用户名：hive  密码：空
+
+
+## Ldap
+192.168.1.56:389
+root  :   cn=root,dc=test,dc=com
+密码 ： 123456
