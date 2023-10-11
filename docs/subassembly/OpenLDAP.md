@@ -139,13 +139,6 @@ objectClass可分为以下3类：
 
 ● posixAccount：cn、gidNumber、homeDirectory、uid、uidNumber。
 
-作者：yuhan_sining
-
-链接：[https://www.jianshu.com/p/cce418c6a745](https://www.jianshu.com/p/cce418c6a745)
-
-来源：简书
-
-著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
 
 ### **LDIF 文件**
 
