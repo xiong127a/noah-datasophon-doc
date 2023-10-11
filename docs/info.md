@@ -11,7 +11,7 @@ title: 说明
 
 ## 平台地址
 
-大数据平台 ：[http://192.168.1.54:8081/ddh](http://192.168.1.54:8081/ddh)  admin/admin
+大数据平台 ：[http://192.168.1.54:8081/ddh](http://192.168.1.54:8081/ddh)  admin/admin123
 
 大数据平台知识库：[http://192.168.1.213/noah-ndp-doc/](http://192.168.1.213/noah-ndp-doc/)
 
