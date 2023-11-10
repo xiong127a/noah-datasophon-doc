@@ -136,7 +136,7 @@ Iceberg支持多种不同的Catalog类型，例如:Hive、Hadoop、亚马逊的A
 | --- | --- |
 | **iceberg.catalog.<catalog_name>.type** | Catalog的类型: hive, hadoop, 如果使用自定义Catalog，则不设置 |
 | **iceberg.catalog.<catalog_name>.catalog-impl** | Catalog的实现类, 如果上面的type没有设置，则此参数必须设置 |
-| **iceberg.catalog.<catalog_name>.<key>** | Catalog的其他配置项 |
+| **iceberg.catalog.<catalog_name>.key** | Catalog的其他配置项 |
 
 3. 设置iceberg.catalog=location_based_table，直接通过指定的根路径来加载Iceberg表
 #### 1.3 使用 HiveCatalog
