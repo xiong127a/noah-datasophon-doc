@@ -1,9 +1,18 @@
+---
+id: datasophon集成clickhouse
+sidebar_position: 2
+title: datasophon集成clickhouse
+tags:
+  - datasophon集成clickhouse
+---
 ### 1、构建压缩包
-官网下载安装包
 
-![image](https://github.com/datavane/datasophon/assets/62798940/8e84d696-5854-41c2-9c9d-9574a6062d4a)
+**官网下载安装包**
 
-各安装包解压到同一个文件夹中，同时新增bin目录，bin目录中放置status.sh
+![](img/datasophon集成clickhouse/1.png)
+
+**各安装包解压到同一个文件夹中，同时新增bin目录，bin目录中放置status.sh**
+
 ```shell
 #!/bin/bash
 
@@ -15,11 +24,15 @@ else
     exit 1
 fi
 ```
-压缩部署到DDP
+
+**压缩部署到DDP**
+
 ### 2、worker新增ck strategy
+
 ```java
 map.put("ClickHouse", new ClickHouseHandlerStrategy("CLICKHOUSE", "ClickHouse"));
 ```
+
 ```java
 package com.datasophon.worker.strategy;
 
@@ -89,10 +102,12 @@ public class ClickHouseHandlerStrategy extends AbstractHandlerStrategy implement
         return startResult;
     }
 }
-
 ```
-worker打包替换旧包
+
+**worker打包替换旧包**
+
 ### 3、ck元数据文件
+
 ```shell
 <!--
   NOTE: User and query level settings are set up in "users.xml" file.
@@ -1581,8 +1596,8 @@ worker打包替换旧包
     <!-- If set true ClickHouse will wait for running queries finish before shutdown. -->
     <!-- <shutdown_wait_unfinished_queries>false</shutdown_wait_unfinished_queries> -->
 </clickhouse>
-
 ```
+
 ```shell
 <clickhouse>
     <!-- See also the files in users.d directory where the settings can be overridden. -->
@@ -1694,8 +1709,8 @@ worker打包替换旧包
         </default>
     </quotas>
 </clickhouse>
-
 ```
+
 ```shell
 {
   "name": "CLICKHOUSE",
@@ -1833,17 +1848,25 @@ worker打包替换旧包
   ]
 }
 ```
-部署元数据文件
+
+**部署元数据文件**
+
 ### 4、重启
-各节点worker重启
+
+**各节点worker重启**
+
 ```shell
 sh /opt/datasophon/datasophon-worker/bin/datasophon-worker.sh restart worker debug
 ```
-主节点重启api
+
+**主节点重启api**
+
 ```shell
 sh /opt/apps/datasophon-manager-1.2.0/bin/datasophon-api.sh restart api debug
 ```
+
 ### 5、clickhouse服务器完全卸载命令
+
 ```shell
 pkill clickhouse
 rm -rf /etc/clickhouse-server
@@ -1855,5 +1878,7 @@ rm -rf /var/run/clickhouse-server
 rm -rf /opt/datasophon/clickhouse-23.9.1.1854
 rm -rf /opt/datasophon/clickhouse
 ```
+
 ### 6、配置样例
-![image](https://github.com/datavane/datasophon/assets/62798940/b2915f2e-3b2e-4e06-bcfe-b40d57bd1607)
+
+![](img/datasophon集成clickhouse/2.png)
