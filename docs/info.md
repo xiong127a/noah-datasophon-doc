@@ -96,3 +96,8 @@ metastore: thrift://hadoop1:9083
 192.168.1.56:389
 root  :   cn=root,dc=test,dc=com
 密码 ： 123456
+
+## 发件箱配置
+smtp.mxhichina.com:465
+ndp-alert@norinaviation.com
+ndp@2023
