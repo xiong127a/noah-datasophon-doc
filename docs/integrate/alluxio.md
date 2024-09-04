@@ -1,9 +1,9 @@
 ---
-id: datasophon集成alluxio
+id: alluxio
 sidebar_position: 2
-title: datasophon集成alluxio
+title: alluxio
 tags:
-  - datasophon集成alluxio
+  - alluxio
 ---
 ### 1、构建压缩包
 

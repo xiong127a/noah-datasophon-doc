@@ -1,9 +1,9 @@
 ---
-id: datasophon集成clickhouse
+id: clickhouse
 sidebar_position: 2
-title: datasophon集成clickhouse
+title:  clickhouse
 tags:
-  - datasophon集成clickhouse
+  -  clickhouse
 ---
 ### 1、构建压缩包
 

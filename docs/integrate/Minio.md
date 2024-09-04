@@ -1,9 +1,9 @@
 ---
-id: datasophon集成minio
+id: minio
 sidebar_position: 2
-title: datasophon集成minio
+title:  minio
 tags:
-  - datasophon集成minio
+  -  minio
 ---
 ### 1、构建minio压缩包
 

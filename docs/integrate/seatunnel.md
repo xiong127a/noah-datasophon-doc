@@ -1,9 +1,9 @@
 ---
-id: datasophon集成seatunnel
+id: seatunnel
 sidebar_position: 2
-title: datasophon集成seatunnel
+title:  seatunnel
 tags:
-  - datasophon集成seatunnel
+  -  seatunnel
 ---
 ### 1、构建安装包
 

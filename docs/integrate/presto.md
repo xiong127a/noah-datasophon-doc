@@ -1,9 +1,9 @@
 ---
-id: datasophon集成presto
+id: presto
 sidebar_position: 2
-title: datasophon集成presto
+title:  presto
 tags:
-  - datasophon集成presto
+  -  presto
 ---
 ### 1、打包安装包
 

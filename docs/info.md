@@ -1,103 +1,68 @@
 ---
 id: info
 sidebar_position: 1
-title: 说明
+title: 简介
 ---
 
-## **简介**
+## **核心能力**
 
+企业级一站式大数据基础平台
 
-大数据平台组件介绍和使用说明
+- 支持多集群可视化安装运维，增加运维效率、降低成本。
+- 支持多集群管理，方便在一个系统中管理企业中的多套集群。
+- 支持单个集群内的多租户管理，让企业更加合理的分配存储计算资源，并且提高资源利用率和保证集群稳定。
+- 支持集群统一用户、安全认证和权限认证。
+- 支持集群统一日志和审计。
+- 支持统一监控和告警、系统内置常用告警规则。
+- 支持多种集群构建方案包括湖仓一体、存算分离、存储分级、数据虚拟化、数据编排、大数据实时分析。
+- 支持集群存储计算资源动态扩容。
+- （规划）支持多种高可用方案，包括异地容灾、冷备、热备、异地双活、多活等。
+- （规划）支持基于容器化平台进行部署。
 
-## 平台地址
-
-大数据平台 ：[http://192.168.1.54:8081/ddh](http://192.168.1.54:8081/ddh)  admin/admin123
-
-大数据平台知识库：[http://192.168.1.213/noah-ndp-doc/](http://192.168.1.213/noah-ndp-doc/)
-
-## 服务器
-
-| 192.168.1.54 | hadoop1 | root/Jd2019 | hadoop/Jd2019 |
-| :------------- | :-------- | :------------ | :-------------- |
-| 192.168.1.55 | hadoop2 | root/Jd2019 | hadoop/Jd2019 |
-| 192.168.1.55 | hadoop3 | root/Jd2019 | hadoop/Jd2019 |
-
-## hadoop
-
-NameNode：[http://hadoop1:9870](http://hadoop1:9870)
-
-ResourceManager：[http://hadoop2:8088](http://hadoop2:8088)
-
-JobHistory：[http://hadoop1:19888/jobhistory](http://hadoop1:19888/jobhistory)
-
-## spark、flink
-
-服务器：192.168.1.54、192.168.1.55、192.168.1.56
-
-flinkSql-yarn使用：
-
-```
-cd /opt/datasophon/flink
-./bin/yarn-session.sh -d
-./bin/sql-client.sh embedded -s yarn-session
-```
-
-spark客户端地址：
-
-```
-/opt/apps/spark/spark-3.2.2-bin-hadoop3.2
-```
-
-sparksql使用案例：
-
-```
-cd /opt/apps/spark/spark-3.2.2-bin-hadoop3.2
-./bin/spark-sql
-```
-
-spark-sql使用hudi样例：
-
-```
-./bin/spark-sql \
-  --conf 'spark.serializer=org.apache.spark.serializer.KryoSerializer' \
-  --conf 'spark.sql.catalog.spark_catalog=org.apache.spark.sql.hudi.catalog.HoodieCatalog' \
-  --conf 'spark.sql.extensions=org.apache.spark.sql.hudi.HoodieSparkSessionExtension'
-```
-
-## PrestoDB
-
-服务器：192.168.1.54
-
-客户端路径 ：
-
-```
-cd /opt/apps/presto
-./presto --server localhost:7777
-```
-
-web监控：[http://192.168.1.54:7777/ui/](http://192.168.1.54:7777/ui/)
-
-**JDBC链接** ：jdbc:presto://192.168.1.54:7777   用户名：presto  密码：空
-
-查询示例：
-
-```
-select * from hive.default.hudi_mor_tbl_ro;
-```
-
-## hive
-
-metastore: thrift://hadoop1:9083
-
-**JDBC链接** ：jdbc:hive2://192.168.1.54:10000   用户名：hive  密码：空
-
-
-## Ldap
-192.168.1.56:389
-root  :   cn=root,dc=test,dc=com
-密码 ： 123456
-
-## 发件箱配置
-smtp.mxhichina.com:465
-ndp-alert@norinaviation.com
-ndp@2023
+## **支持组件**
+| 分类             | 组件名称                 | 版本                                                                  | 说明                                                         | 是否支持 | 飞腾ARM+麒麟V10系统 |
+| ------------------ | -------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------- | ---------- | --------------------- |
+| 监控告警         | Alertmanager             | 0.23.0                                                                | 告警通知管理系统                                             | 支持     | 支持                |
+| Grafana          | 9.1.6                    | 监控分析与数据可视化套件                                              | 支持                                                         | 支持     |
+| Prometheus       | 2.17.2                   | 高性能监控指标采集与告警系统                                          | 支持                                                         | 支持     |
+| PushGateway      | 1.7.0                    | 推送监控指标到 Prometheus 的网关                                      | 支持                                                         | 支持     |
+| 用户权限         | OpenLDAP                 | 2.4.44-22.el7                                                         | 开放式轻量级目录访问协议                                     | 支持     | 支持/离线安装不支持 |
+| Ranger           | 2.1.0                    | 权限控制框架                                                          | 支持                                                         | 支持     |
+| Kerberos         | 1.15.1                   | 计算机网络认证协议                                                    | 支持                                                         | 支持     |
+| Ranger KMS       |                          | 为HDP管理密钥，提供新建密钥，删除密钥等功能。                         | 不支持                                                       | 不支持   |
+| NoSql            | Elasticsearch            | 7.16.2                                                                | Elasticsearch 是基于 Lucene 库的搜索引擎，适用于搜索和分析。 | 支持     | 支持 |
+| kibana           |                          |                                                                       | 不支持                                                       | 不支持   |
+| Redis            | 7.2.3                    | 内存存储的数据结构服务器                                              | 支持                                                         | 支持     |
+| Neo4j            | 5.16.0                   | 图数据库                                                              | 支持                                                         | 支持     |
+| NebulaGraph      | 最新                     | 图数据库                                                              | 不支持                                                       | 不支持   |
+| 数据采集         | Kafka Eagle              |                                                                       | **kafka**可视化管理工具                                      | 不支持   | 不支持 |
+| Kafka            | 2.4.1                    | 高吞吐量的分布式发布订阅消息系统                                      | 支持                                                         | 支持     |
+| Flume            | 1.11.0                   | 分布式的海量日志采集、聚合和传输的系统                                | 支持                                                         | 支持     |
+| SeaTunnel        | 2.3.3                    | 数据同步工具                                                          | 支持                                                         | 支持     |
+| noah-sync        |                          | 数据同步工具                                                          | v2.1支持                                                     | 不支持   |
+| 数据开发工具     | Hue                      | 4.11.0                                                                | 开源的Apache Hadoop UI系统                                   | 支持     | 支持 |
+| Kyuubi           | 1.7.3                    | 统一多租户JDBC网关                                                    | 支持                                                         | 支持     |
+| StreamPark       | 2.1.1                    | 流处理极速开发框架,流批一体&湖仓一体的云原生平台,一站式流处理计算平台 | 支持                                                         | 支持     |
+| Tez              | 0.10.2                   | DAG架构的MR计算框架                                                   | 支持                                                         | 支持     |
+| Zeppelin         | 0.10.1                   | 交互式数据分析notebook                                                | 支持                                                         | 支持     |
+| Sql查询引擎      | Presto                   | 0.283                                                                 | 分布式SQL交互式查询引擎                                      | 支持     | 支持 |
+| Trino            | 367                      | 分布式SQL交互式查询引擎                                               | 支持                                                         | 支持     |
+| 实时计算         | Spark3                   | 3.2.2                                                                 | 分布式计算系统                                               | 支持     | 支持 |
+| Flink            | 1.16.2                   | 实时计算引擎                                                          | 支持                                                         | 支持     |
+| RisingWave       | 1.10+                    | 轻量级实时计算引擎                                                    | v2.1支持                                                     | 不支持   |
+| 分析数据库       | Hive                     | 3.1.0                                                                 | 离线数据仓库                                                 | 支持     | 支持 |
+| HBase            | 2.2.7                    | 分布式列式海量存储数据库                                              | 支持                                                         | 支持     |
+| phonix           |                          |                                                                       | 不支持                                                       | 不支持   |
+| StarRocks        | **3.2.1**升级**3.3**以上 | 简单易用、高性能和统一的分析数据库                                    | v2.1支持                                                     | 不支持   |
+| Doris            | 1.2.6                    | Doris 是一个基于 MPP 架构的高性能实时分析数据库。                     | 支持                                                         | 不支持   |
+| ClickHouse       | 23.9.1.1854              | ClickHouse 是一个用于在线分析处理的列式数据库管理系统。               | 支持                                                         | 支持     |
+| PostgreSQL       | 16.1                     | 开源对象关系数据库系统                                                | 支持                                                         | 支持     |
+| 协调和调度       | Zookeeper                | 3.5.10                                                                | 分布式协调系统                                               | 支持     | 支持 |
+| DolphinScheduler | 3.1.8                    | 分布式易扩展的可视化工作流任务调度平台                                | 支持                                                         | 不支持   |
+| noah-job         |                          | 分布式易扩展的可视化工作流任务调度平台                                | v2.1支持                                                     | 不支持   |
+| 存储             | Alluxio                  | 2.9.3                                                                 | Alluxio 是一个开源数据编排层，用于任何云中的计算。           | 支持     | 支持 |
+| Iceberg          | 1.4.0                    | 适用于庞大数据集分析的开放式数据表格式                                | 支持                                                         | 支持     |
+| Hudi             | 0.13.0                   | 数据湖                                                                | 支持                                                         | 支持     |
+| HDFS             | 3.3.3                    | 分布式大数据存储                                                      | 支持                                                         | 支持     |
+| MinIO            | 8.4.3                    | s3对象存储                                                            | 支持                                                         | 支持     |
+| 资源             | Yarn                     | 3.3.3                                                                 | 分布式资源调度与管理平台                                     | 支持     | 支持 |
