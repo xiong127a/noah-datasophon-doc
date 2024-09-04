@@ -3,6 +3,22 @@ http://localhost:3000/noah-ndp-doc/
 
 This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
 
+
+### 开发目录介绍
+
+[info.md](docs%2Finfo.md)  系统介绍
+
+[deploy](docs%2Fdeploy) 平台部署
+
+[components](docs%2Fcomponents) 组件介绍
+
+[integrate](docs%2Fintegrate) 组件集成
+
+[test](docs%2Ftest) 性能测试
+
+[exception](docs%2Fexception) 常见问题
+
+
 ### Installation
 
 ```
