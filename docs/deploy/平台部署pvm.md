@@ -49,71 +49,19 @@ createrepo /data/private-yum-library/repo/centos/7/x86_64/BaseOS/
 createrepo /data/private-yum-library/repo/centos/7/x86_64/Updates/
 ```
 
-### 2、初始化
 
-**jdk版本检查，最好用高一点的版本，否则可能init模块会报错**
-
-#### 2.1、openssl-1.1.1
-
-```shell
-1. 依赖包
-安装编译 OpenSSL 所需的包，包括 gcc、make、perl 和 zlib-devel。可以通过运行以下命令完成：
-yum install -y gcc make perl zlib-devel
-
-2. 安装包下载
-下载 OpenSSL 1.1.1 的源码包，可以从 OpenSSL 官网下载（https://www.openssl.org/source/openssl-1.1.1.tar.gz）或使用以下命令下载：
-cd /opt/soft
-wget https://www.openssl.org/source/openssl-1.1.1.tar.gz
-
-3. 解压
-解压源码包并进入解压后的目录：
-tar -zxvf openssl-1.1.1.tar.gz
-cd openssl-1.1.1  
-
-4.初始化并编译、安装
-运行以下命令编译 OpenSSL，注意prefix目录和解压目录不能相同
-./config   --prefix=/opt/openssl-1.1.1
-
-make && make install
-
-5. 添加环境变量
-echo 'export PATH=/opt/openssl-1.1.1/bin:$PATH' | sudo tee -a /etc/profile
-echo 'export LD_LIBRARY_PATH=/opt/openssl-1.1.1/lib:$LD_LIBRARY_PATH' | sudo tee -a /etc/profile
-source /etc/profile
-
-这会在系统中安装新的 OpenSSL 版本。可以通过运行以下命令检查 OpenSSL 版本：
-openssl version
-
-sudo ln -s /opt/openssl-1.1.1/lib/libssl.so.1.1 /usr/lib64/libssl.so.1.1
-sudo ln -s /opt/openssl-1.1.1/lib/libcrypto.so.1.1 /usr/lib64/libcrypto.so.1.1
-
-6.未替换
-如果输出结果中的版本号为 1.1.1 或更高版本，则说明 OpenSSL 已成功升级。
-
-如果还是原来的版本，没变成新版本，可以做软连接使其挂用新版本  
-将原来的openssl，做备份
-mv /usr/bin/openssl     /usr/bin/openssl_20230525bak
-mv /usr/lib64/openssl   /usr/lib64/openssl_20230525bak
-然后将新安装的OpenSSL做软连接到这个路径
-ln  -s  /opt/openssl-1.1.1/bin/openssl   /usr/bin/openssl
-
-再执行以下命令检查 OpenSSL 版本：
-openssl version
-
-完成！！
-```
-
-#### 2.2、sshpass
-
-```shell
-rpm -ivh --force --nodeps sshpass-1.06-1.el7.x86_64.rpm
-```
 
 #### 2.3、datasophon-init
 
 **部署datasophon-init模块，执行初始化操作**
 
 **将datasophon-init放在/data目录下**
+
+**详细解释在datasophon-init/README.md**
+
+```shell
+vim /data/datasophon-init/README.md
+```
 
 **解压安装包 tar -xzf packages.tar.gz -C /data/datasophon-init/**
 
@@ -135,13 +83,23 @@ yum -y install libaio*
 **执行初始化命令**
 
 ```shell
-cd /data/datasophon-init/sbin    
+cd /data/datasophon-init/sbin  
+bash init-jdk-sp.sh
 bash init.sh initAll
 ```
+#### 2.4、datasophon-init-add
+
+**修改配置文件 init.properties init-host-info-add.properties**
+
+```shell
+cd /data/datasophon-init/sbin    
+bash init.sh initSingleNode
+```
+
 
 ### 3、应用包
 
-**部署api安装包，修改配置文件common.properties datasophon.conf且dos2unix**
+**部署api安装包，修改配置文件common.properties datasophon.conf（datasophon.migration.enable=true 初始化数据库后api启动初始数据入库）且dos2unix**
 
 **DDP包放到/opt/datasophon路径，如果修改了源码需要替换worker包**
 
@@ -173,7 +131,9 @@ CREATE SCHEMA "DATASOPHON" AUTHORIZATION "DATASOPHON";
 COMMIT;
 ```
 
-**启动worker 启动api**
+**启动api 创建集群后会自动分发worker并启动**
+
+### 4、运维工具脚本
 
 ## 一键分发脚本
 
@@ -213,6 +173,30 @@ for host in ndp1 ndp2 ndp3 ndp4 ndp5 ndp6 ndp7 ndp8 ndp9 ndp10; do
 done
 ```
 
+## 一键执行脚本
+
+```shell
+#!/bin/bash
+
+# 定义节点列表
+nodes=("ndp0" "ndp1" "ndp2" "ndp3" "ndp4" "ndp5")
+
+# 检查是否提供了命令参数
+if [ "$#" -eq 0 ]; then
+    echo "Usage: $0 <command>"
+    exit 1
+fi
+
+command="$*"
+
+# 遍历节点并执行命令
+for node in "${nodes[@]}"; do
+    echo "-----------------------------$node-----------------------------"
+    ssh "$node" "$command"
+done
+
+```
+
 ## hdfs
 
 * **namenode部署两台**
@@ -220,7 +204,7 @@ done
 * **journalnode部署三台**
 * **httpfs要搭建在namenode节点上**
 
-**后台执行的命令**
+**后台代码会执行的命令**
 
 ```shell
 hdfs zkfc -formatZK
